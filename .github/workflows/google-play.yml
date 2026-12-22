@@ -1,0 +1,71 @@
+# Google Play paketini (.aab) hazırlar ve "aab" dalına koyar. Play Console'a oradan yüklenir.
+# Yükleme imzası ilk çalıştırmada üretilir; ASC_API_KEY_P8 gizli değeriyle şifrelenip "imza" dalında saklanır.
+name: Google Play paketi
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['google-play']
+
+permissions:
+  contents: write
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('package-lock.json') }}
+      - name: Diskte yer aç
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+      - name: Yükleme imzası
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$ASC_KEY" || { echo "::error::ASC_API_KEY_P8 yok"; exit 1; }
+          export IMZA=$(printf 'varis-android-imza:%s' "$ASC_KEY" | tr -d '\r\n ' | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$IMZA"
+          K="$RUNNER_TEMP/varis.jks"; U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          if git ls-remote --exit-code "$U" refs/heads/imza >/dev/null; then
+            git clone -q --depth 1 -b imza "$U" "$RUNNER_TEMP/imza"
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:IMZA -in "$RUNNER_TEMP/imza/varis.jks.enc" -out "$K"
+          else
+            keytool -genkeypair -keystore "$K" -storetype PKCS12 -storepass "$IMZA" -alias varis -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=Gizem Kiraz Kaya, C=TR"
+            mkdir "$RUNNER_TEMP/imza" && cd "$RUNNER_TEMP/imza"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:IMZA -in "$K" -out varis.jks.enc
+            git init -q -b imza; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add . && git commit -qm "Şifreli yükleme imzası" && git push -q "$U" imza
+          fi
+          echo "IMZA=$IMZA" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('app.json'));a.expo.android.versionCode=${{ github.run_number }};fs.writeFileSync('app.json',JSON.stringify(a,null,2))"
+      - run: npx expo prebuild --platform android --no-install
+      - name: Paketle ve imzala
+        run: |
+          set -o pipefail
+          (cd android && ./gradlew :app:bundleRelease --no-daemon --console=plain 2>&1 | tee ../gradle.log | grep -E '^> Task .*(FAILED|bundle)|error:|^e:|BUILD')
+          A=android/app/build/outputs/bundle/release/app-release.aab
+          zip -q -d "$A" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
+          jarsigner -keystore "$RUNNER_TEMP/varis.jks" -storetype PKCS12 -storepass:env IMZA -sigalg SHA256withRSA -digestalg SHA-256 "$A" varis > /dev/null
+          jarsigner -verify -verbose -certs "$A" | grep -m1 "CN=" | tee imza.log
+          mkdir -p shots && cp "$A" shots/varis.aab && ls -la shots/varis.aab | tee -a imza.log
+      - name: aab dalına koy
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shots 2>/dev/null || mkdir -p shots && cd "$GITHUB_WORKSPACE/shots"
+          cp ../imza.log . 2>/dev/null; tail -60 ../gradle.log > gradle-son.log 2>/dev/null; echo "${{ job.status }} $(date -u)" > durum.txt
+          git init -q -b aab; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Android paketi" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" aab

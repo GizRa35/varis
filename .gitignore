@@ -1,0 +1,21 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.keystore
+.env
+.env.*
+.DS_Store
+
+# iPhone imzalama (CI içinde üretilir)
+credentials.json
+credentials/*.p12
+credentials/*.mobileprovision
+credentials/.new
+/ios/
+/android/

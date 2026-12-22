@@ -1,0 +1,51 @@
+# iPhone sürümünü paketleyip TestFlight'a yükler (asıl adımlar: ios-paket.yml).
+# GitHub'ın Mac'leri doluysa iş 15 dakikada düşer; hiç başlamadıysa sıradaki deneme devreye girer.
+name: TestFlight'a gönder
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['testflight', 'magaza-surumu']
+
+permissions:
+  contents: write
+
+jobs:
+  deneme1:
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme2:
+    needs: [deneme1]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme3:
+    needs: [deneme1, deneme2]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme4:
+    needs: [deneme1, deneme2, deneme3]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme5:
+    needs: [deneme1, deneme2, deneme3, deneme4]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' && needs.deneme4.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme6:
+    needs: [deneme1, deneme2, deneme3, deneme4, deneme5]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' && needs.deneme4.outputs.basladi != 'evet' && needs.deneme5.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme7:
+    needs: [deneme1, deneme2, deneme3, deneme4, deneme5, deneme6]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' && needs.deneme4.outputs.basladi != 'evet' && needs.deneme5.outputs.basladi != 'evet' && needs.deneme6.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit
+  deneme8:
+    needs: [deneme1, deneme2, deneme3, deneme4, deneme5, deneme6, deneme7]
+    if: ${{ !cancelled() && needs.deneme1.outputs.basladi != 'evet' && needs.deneme2.outputs.basladi != 'evet' && needs.deneme3.outputs.basladi != 'evet' && needs.deneme4.outputs.basladi != 'evet' && needs.deneme5.outputs.basladi != 'evet' && needs.deneme6.outputs.basladi != 'evet' && needs.deneme7.outputs.basladi != 'evet' }}
+    uses: ./.github/workflows/ios-paket.yml
+    secrets: inherit

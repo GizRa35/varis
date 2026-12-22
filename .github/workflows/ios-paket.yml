@@ -1,0 +1,85 @@
+# iPhone sürümünü GitHub'ın Mac bilgisayarında paketler ve TestFlight'a yükler.
+# Tek gizli anahtar: ASC_API_KEY_P8. İmza, uygulama kimlikleri ve App Group, Xcode tarafından Apple anahtarıyla hazırlanır.
+name: iPhone paketi (parça)
+
+on:
+  workflow_call:
+    outputs:
+      basladi:
+        value: ${{ jobs.ios.outputs.basladi }}
+
+permissions:
+  contents: write
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 100
+    outputs:
+      basladi: ${{ steps.basla.outputs.basladi }}
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+      EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+      TEAM: 7K8SDL5G3Q
+    steps:
+      - id: basla
+        run: echo basladi=evet >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: En yeni Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Apple anahtarı
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY" || { echo "::error::ASC_API_KEY_P8 eklenmemiş"; exit 1; }
+          printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+          node scripts/asc-find-key.mjs
+          # Anahtarı Xcode'un okuyacağı düzgün biçime getir
+          node -e "const fs=require('fs'),p=process.env.EXPO_ASC_API_KEY_PATH;const b=fs.readFileSync(p,'utf8').replace(/-----[^-]*-----/g,'').replace(/\\\\n/g,'').replace(/[^A-Za-z0-9+\/=]/g,'');fs.writeFileSync(p,'-----BEGIN PRIVATE KEY-----\n'+b.match(/.{1,64}/g).join('\n')+'\n-----END PRIVATE KEY-----\n')"
+      - run: npm ci
+      - name: Sürüm numarası
+        run: node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('app.json'));a.expo.ios.buildNumber='${{ github.run_number }}';fs.writeFileSync('app.json',JSON.stringify(a,null,2))"
+      - run: npx expo prebuild --platform ios --no-install
+      - run: cd ios && pod install
+      - name: Arşivle
+        run: |
+          cd ios
+          paketle() {
+            rm -rf "$RUNNER_TEMP/Varis.xcarchive"
+            xcodebuild -workspace Varis.xcworkspace -scheme Varis -configuration Release -destination 'generic/platform=iOS' \
+              -archivePath "$RUNNER_TEMP/Varis.xcarchive" archive \
+              DEVELOPMENT_TEAM=$TEAM CURRENT_PROJECT_VERSION=${{ github.run_number }} "$@" > build.log 2>&1 && return 0
+            { grep -E "error:|requires a|No profiles|no devices" build.log | sort -u | head -40; tail -30 build.log; } | tee -a ../testflight.log
+            return 1
+          }
+          K="$(cd ../.. && pwd)/asc_api_key.p8"
+          # 1) Xcode kendi imzalar. 2) Olmazsa geçici imzayla paketlenir; asıl imza yükleme adımında atılır.
+          paketle CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$EXPO_ASC_KEY_ID" -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID" \
+            || { echo "--- geçici imza ile tekrar" | tee -a ../testflight.log; paketle CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES PROVISIONING_PROFILE_SPECIFIER=; }
+          for x in "$RUNNER_TEMP"/Varis.xcarchive/Products/Applications/*.app "$RUNNER_TEMP"/Varis.xcarchive/Products/Applications/*.app/PlugIns/*.appex; do
+            echo "== $(basename "$x")"; codesign -d --entitlements - --xml "$x" 2>/dev/null | plutil -convert xml1 -o - - | grep -A3 -E "application-groups|aps-env" ; done | tee -a ../testflight.log || true
+      - name: TestFlight'a yükle
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Varis.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$(cd .. && pwd)/asc_api_key.p8" \
+            -authenticationKeyID "$EXPO_ASC_KEY_ID" -authenticationKeyIssuerID "$EXPO_ASC_ISSUER_ID" 2>&1 | tail -60 | tee -a testflight.log
+          exit ${PIPESTATUS[0]}
+      - name: Anahtarı sil ve sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"; rm -f ios/build.log; bash scripts/sonuc-gonder.sh testflight "${{ job.status }}"

@@ -1,0 +1,103 @@
+{
+  "expo": {
+    "name": "Varis",
+    "slug": "varis-dijital-miras",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "varis",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E9E4F0",
+    "locales": {
+      "tr": "./locales/tr.json",
+      "en": "./locales/en.json"
+    },
+    "ios": {
+      "bundleIdentifier": "com.gizra35.varis",
+      "supportsTablet": false,
+      "buildNumber": "1",
+      "appleTeamId": "7K8SDL5G3Q",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "tr",
+        "CFBundleDisplayName": "Vâris",
+        "CFBundleLocalizations": [
+          "tr",
+          "en"
+        ],
+        "NSFaceIDUsageDescription": "Face ID is used only to open your vault."
+      }
+    },
+    "android": {
+      "package": "com.gizra35.varis",
+      "versionCode": 1,
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#F2C85B",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundImage": "./assets/android-icon-background.png"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "allowBackup": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#E9E4F0"
+        }
+      ],
+      "expo-localization",
+      "expo-font",
+      "expo-asset",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID is used only to open your vault."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#C8402F"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-iap",
+      [
+        "./plugins/android-label",
+        "Vâris"
+      ]
+    ],
+    "extra": {
+      "eas": {}
+    }
+  }
+}

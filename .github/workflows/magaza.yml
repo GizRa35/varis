@@ -1,0 +1,35 @@
+# App Store kaydını hazırlar: mağaza yazıları, abonelikler, görseller. İncelemeye GÖNDERMEZ.
+name: Mağaza kaydını hazırla
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['magaza']
+
+permissions:
+  contents: write
+
+jobs:
+  magaza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+      EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Apple anahtarı
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+          node scripts/asc-find-key.mjs
+      - name: Yazılar, abonelikler, eksikler
+        run: for x in metadata extras fixes; do echo "##### $x"; node scripts/asc-$x.mjs 2>&1 || true; done | tee magaza.log
+      - name: Anahtarı sil ve sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"; bash scripts/sonuc-gonder.sh magaza "${{ job.status }}"

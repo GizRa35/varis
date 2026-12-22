@@ -1,0 +1,33 @@
+import postgres from 'postgres'; import assert from 'node:assert'; import { handle } from '/home/claude/varis/supabase/functions/varis/core.ts';
+const sql = postgres('postgres://postgres@127.0.0.1:5544/postgres', { onnotice(){} });
+let t = new Date('2027-01-01T09:00:00Z'), box = [], up = true; const D = 864e5;
+const deps = { sql, send: async (m) => { if (!up) return false; box.push(m); return true; }, now: () => t, ip: '1.1.1.1' };
+const A = 'a'.repeat(64), call = (b, a = A) => handle(b, a, deps), err = async (p, c) => { try { await p; } catch (e) { assert.equal(e.code, c); return; } assert.fail('hata bekleniyordu ' + c); };
+const cron = (await sql`select v from varis_config where k='cron'`)[0].v, tick = () => call({ a: 'tik', k: cron }, '');
+const go = async (days) => { for (let i = 0; i < days * 24; i++) { t = new Date(+t + 36e5); await tick(); } };
+const tok = (m, k) => m.html.match(new RegExp(k + '=([^"]+)'))[1];
+await err(call({ a: 'tik', k: 'x' }, ''), 'yetki'); await err(call({ a: 'esitle' }), 'kasa_yok'); await err(call({ a: 'kayit', email: 'x' }), 'eposta');
+await call({ a: 'kayit', email: 'Sahip@X.com', lang: 'tr' }); const code = box.at(-1).text.match(/\d{6}/)[0];
+await err(call({ a: 'dogrula', code: '000000' === code ? '1' : '000000' }), 'kod_yanlis'); assert.equal((await call({ a: 'dogrula', code })).email, 'sahip@x.com');
+const c1 = crypto.randomUUID(), c2 = crypto.randomUUID(); const C = (id, e) => ({ id, name: 'Ayşe <a href=x>http://k.com', email: e, package: 'P' });
+const sync = (o = {}) => call({ a: 'esitle', vault: 'V', name: 'Gizem', days: 30, lang: 'tr', contacts: [C(c1, 'a@a.com'), C(c2, 'b@b.com')], ...o });
+await sync(); assert.equal((await call({ a: 'geri' })).vault, 'V'); box = [];
+await go(22); assert.equal(box.length, 0); await go(2); assert.equal(box.length, 1); await go(5); assert.equal(box.length, 2); console.log(box.map(m=>m.subject));
+await call({ a: 'buradayim' }); box = []; await go(20); assert.equal(box.length, 0);
+await go(11); assert.deepEqual(box.length, 3); console.log(box.at(-1).subject, '|', box[0].to); assert.ok(!box.some(m => m.to !== 'sahip@x.com'));
+const ack = tok(box.at(-1), 'buradayim'); await err(call({ a: 'link_buradayim', t: ack.slice(0, -1) + 'z' }, ''), 'baglanti');
+await call({ a: 'link_buradayim', t: ack }, ''); box = []; await go(20); assert.equal(box.length, 0, 'bağlantı sayacı sıfırladı');
+// posta kapalıyken asla teslim yok
+up = false; await go(40); assert.equal((await sql`select state from varis_accounts`)[0].state, 'active'); up = true; box = []; await go(1); assert.equal(box.length, 1); assert.match(box[0].subject, /Son uyarı/); await go(1.5);
+assert.deepEqual(box.slice(1).map(m => m.to).sort(), ['a@a.com', 'b@b.com']); console.log(box[1].subject); assert.ok(!/href=x|k\.com/.test(box[1].html));
+const ac = tok(box.find(m => m.to === 'a@a.com'), 'ac'), bc = tok(box.find(m => m.to === 'b@b.com'), 'ac');
+assert.equal((await call({ a: 'ac', t: ac }, '')).package, 'P'); await call({ a: 'acildi', t: ac }, ''); await err(call({ a: 'ac', t: ac.split('.')[0] + '.' + bc.split('.')[1] }, ''), 'baglanti');
+await go(4); assert.equal(box.filter(m => m.to === 'b@b.com').length, 2); assert.equal(box.filter(m => m.to === 'a@a.com').length, 1);
+const s = await call({ a: 'buradayim' }); assert.equal(s.state, 'active'); await err(call({ a: 'ac', t: bc }, ''), 'baglanti'); assert.equal((await call({ a: 'ac', t: ac }, '')).ok, true);
+// başka hesap aynı kişi kimliğini ezemez
+const B = 'b'.repeat(64); await call({ a: 'kayit', email: 'k@k.com' }, B); await call({ a: 'esitle', vault: 'K', contacts: [{ ...C(c1, 'kotu@k.com') }] }, B); assert.equal((await sql`select email from varis_contacts where id=${c1}`)[0].email, 'a@a.com');
+await sync({ paused: true }); box = []; await go(60); assert.equal(box.filter(m => m.to !== 'k@k.com').length, 0, 'duraklatma'); await sync();
+await call({ a: 'deneme', package: 'T' }); const tt = tok(box.at(-1), 'ac'); assert.equal((await call({ a: 'ac', t: tt }, '')).test, true); assert.equal(box.at(-1).to, 'sahip@x.com'); await go(1.2); await err(call({ a: 'ac', t: tt }, ''), 'baglanti');
+await go(35); assert.equal((await call({ a: 'geri' })).state, 'released'); await go(181); assert.equal((await sql`select count(*)::int n from varis_accounts`)[0].n, 0);
+for (let i = 0; i < 5; i++) await call({ a: 'kayit', email: 'z@z.com' }, 'c'.repeat(64)); await err(call({ a: 'kayit', email: 'z@z.com' }, 'c'.repeat(64)), 'cok_fazla');
+await call({ a: 'sil' }, 'c'.repeat(64)); console.log('HEPSİ TAMAM'); await sql.end();

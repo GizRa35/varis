@@ -1,0 +1,22 @@
+{
+  "locale": "tr",
+  "name": "Vâris: Şifre Kasası ve Miras",
+  "subtitle": "Dijital Vasiyet, Hesap Emaneti",
+  "promotionalText": "Sen giremediğinde güvendiğin kişi girebilsin. Kayıtların telefonunda şifrelenir, yalnızca seçtiğin kişiye ulaşır.",
+  "keywords": "parola,yönetici,saklama,gizli,not,defteri,banka,aile,acil,durum,güvenli,mektup,belge,kilit,veda",
+  "description": "Sana bir şey olursa ailen e-posta şifreni, banka hesaplarını, tapunun yerini bulabilir mi? Vâris bunun için yapıldı.\n\nKayıtlarını kasaya koyarsın, güvendiğin kişiyi seçersin. Uygulamaya 30 gün giriş yapmazsan kayıtların şifreli olarak ona iletilir. O güne kadar kimse bir şey göremez.\n\nNASIL ÇALIŞIR?\n1. Şifre, hesap, belge yeri ya da son not ekle.\n2. Güvendiğin kişiyi seç ve ona 20 haneli anahtarını ver.\n3. E-postanı doğrula. Süre işlemeye başlar.\nUygulamayı her açtığında süre başa döner.\n\nYANLIŞLIKLA GÖNDERİLMEZ\nSüre dolmadan iki uyarı e-postası, dolduğunda son bir uyarı alırsın. Teslim, son uyarıdan 48 saat sonra yapılır. E-postadaki \"Buradayım\" düğmesine dokunman yeter. Uzun yolculukta teslimi duraklatabilirsin.\n\nNELER SAKLANIR?\n• Şifreler: e-posta, telefon, sosyal medya\n• Banka hesapları: IBAN, şube, sigorta poliçesi\n• Belge ve eşyaların yeri: tapu, anahtar, dosya\n• Son notlar: sevdiklerine söylemek istediklerin\n\nÖNCE KENDİN DENE\nGüvendiğin kişinin alacağı e-postanın aynısını kendine gönder, kasanın nasıl açıldığını gör.\n\nBİZ BİLE OKUYAMAYIZ\nKayıtların telefonundan çıkmadan AES-256 ile şifrelenir. Anahtar yalnızca sende ve güvendiğin kişide durur. Kurtarma kodunla kasanı yeni telefonda geri açarsın.\n\nREKLAM YOK\nÜcretsiz sürümde 5 kayıt, 1 kişi ve 30 günlük süre var.\n\nVÂRİS PREMIUM\n• Sınırsız kayıt\n• 10 kişiye kadar, her kaydın kime gideceğini ayrı seçme\n• 14 günden 1 yıla kadar süre\nAylık, yıllık ya da tek ödemeyle ömür boyu.\n\nVâris resmi vasiyetname yerine geçmez. Miras paylaşımı için notere ya da avukata danış. Teslim e-posta ile yapılır; güvendiğin kişinin sık baktığı bir adres yaz.\n\nAbonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. Mağaza hesabından yönetebilir ve iptal edebilirsin.\n\nDestek: gizem_kiraz35@hotmail.com\nKullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "privacyPolicyUrl": "https://gizra35.github.io/foodlens-legal/varis-gizlilik.html",
+  "supportUrl": "https://gizra35.github.io",
+  "marketingUrl": "https://gizra35.github.io",
+  "copyright": "2026 Gizem Kiraz Kaya",
+  "primaryCategory": "PRODUCTIVITY",
+  "secondaryCategory": "UTILITIES",
+  "territories": [],
+  "review": {
+    "contactFirstName": "Gizem",
+    "contactLastName": "Kiraz Kaya",
+    "contactEmail": "gizem_kiraz35@hotmail.com",
+    "demoAccountRequired": false,
+    "notes": "PURPOSE: Vâris is an encrypted vault for passwords, account details, document locations and personal letters. If the user does not open the app for a chosen period (30 days by default), the records are delivered to people the user chose in advance.\n\nHOW TO TEST: No login. Tap \"Create my vault\", tick the checkbox, enter a name. Add a record in Vault, add a person in People (use your own email), then verify an email address on the Status tab with the 6-digit code. To see a delivery without waiting: People > the person > \"Send me a test\". The email link opens a web page where the 20-character key shown in the app decrypts the records.\n\nSAFEGUARDS: Two warning emails, one final warning, then a 48-hour grace period. The owner can stop it in the app or from the email, pause it, or delete everything (Settings > Delete my vault). Nothing is ever sent to the chosen person before release.\n\nENCRYPTION: AES-256-GCM through Apple CryptoKit, encrypted on the device. The server only stores ciphertext and cannot read the records.\n\nNOT A LEGAL WILL OR FINANCIAL SERVICE: The app says so where letters and bank records are entered, and tells users not to store card PINs or CVVs. It does not connect to any bank.\n\nMONETIZATION: No ads. Free: 5 records, 1 person, 30 days. Premium: varis_aylik (monthly), varis_yillik (yearly), varis_omur (one-time). Restore, terms and privacy links are on the Premium screen."
+  }
+}

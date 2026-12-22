@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Vâris",
+    "NSFaceIDUsageDescription": "Face ID yalnızca kasanı açmak için kullanılır."
+  }
+}

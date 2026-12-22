@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Vâris",
+    "NSFaceIDUsageDescription": "Face ID is used only to open your vault."
+  }
+}

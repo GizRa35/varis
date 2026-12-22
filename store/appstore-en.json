@@ -1,0 +1,22 @@
+{
+  "locale": "en-US",
+  "name": "Vâris: Digital Legacy Vault",
+  "subtitle": "Pass On Passwords & Last Notes",
+  "promotionalText": "When you can't log in, someone you trust can. Records are encrypted on your phone and reach only the people you choose.",
+  "keywords": "will,inheritance,estate,family,emergency,deadman,switch,trusted,contact,secure,account,heir,letter",
+  "description": "If something happened to you, could your family find your email password, your bank accounts, the house deeds? Vâris is made for that day.\n\nPut your records in the vault and choose someone you trust. If you don't open the app for 30 days, the records are delivered to them, encrypted. Until then no one sees anything.\n\nHOW IT WORKS\n1. Add a password, an account, the place of a document, or a letter.\n2. Choose someone you trust and give them their 20-character key.\n3. Verify your email. The timer starts.\nEvery time you open the app, the timer restarts.\n\nNOT SENT BY MISTAKE\nYou get two warning emails before the time runs out and a final one when it does. Delivery happens 48 hours after the final warning. Tapping \"I'm here\" in the email is enough. Going on a long trip? Pause delivery.\n\nWHAT YOU CAN KEEP\n• Passwords: email, phone, social media\n• Bank accounts: number, branch, insurance\n• Where things are: deeds, keys, files\n• Letters: what you want to say to the people you love\n\nTRY IT YOURSELF FIRST\nSend yourself the same email your trusted person would get and see how the vault opens.\n\nWE CAN'T READ IT\nRecords are encrypted with AES-256 before they leave your phone. Only you and the person you trust hold the key. Your recovery code reopens the vault on a new phone.\n\nNO ADS\nFree includes 5 records, 1 person and a 30-day timer.\n\nVÂRİS PREMIUM\n• Unlimited records\n• Up to 10 people, and a choice of who gets each record\n• A timer from 14 days to 1 year\nMonthly, yearly, or lifetime with one payment.\n\nVâris is not a legal will. For your estate, talk to a lawyer or notary. Delivery is by email, so use an address your trusted person checks often.\n\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your store account.\n\nSupport: gizem_kiraz35@hotmail.com\nTerms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "privacyPolicyUrl": "https://gizra35.github.io/foodlens-legal/varis-gizlilik.html",
+  "supportUrl": "https://gizra35.github.io",
+  "marketingUrl": "https://gizra35.github.io",
+  "copyright": "2026 Gizem Kiraz Kaya",
+  "primaryCategory": "PRODUCTIVITY",
+  "secondaryCategory": "UTILITIES",
+  "territories": [],
+  "review": {
+    "contactFirstName": "Gizem",
+    "contactLastName": "Kiraz Kaya",
+    "contactEmail": "gizem_kiraz35@hotmail.com",
+    "demoAccountRequired": false,
+    "notes": "PURPOSE: Vâris is an encrypted vault for passwords, account details, document locations and personal letters. If the user does not open the app for a chosen period (30 days by default), the records are delivered to people the user chose in advance.\n\nHOW TO TEST: No login. Tap \"Create my vault\", tick the checkbox, enter a name. Add a record in Vault, add a person in People (use your own email), then verify an email address on the Status tab with the 6-digit code. To see a delivery without waiting: People > the person > \"Send me a test\". The email link opens a web page where the 20-character key shown in the app decrypts the records.\n\nSAFEGUARDS: Two warning emails, one final warning, then a 48-hour grace period. The owner can stop it in the app or from the email, pause it, or delete everything (Settings > Delete my vault). Nothing is ever sent to the chosen person before release.\n\nENCRYPTION: AES-256-GCM through Apple CryptoKit, encrypted on the device. The server only stores ciphertext and cannot read the records.\n\nNOT A LEGAL WILL OR FINANCIAL SERVICE: The app says so where letters and bank records are entered, and tells users not to store card PINs or CVVs. It does not connect to any bank.\n\nMONETIZATION: No ads. Free: 5 records, 1 person, 30 days. Premium: varis_aylik (monthly), varis_yillik (yearly), varis_omur (one-time). Restore, terms and privacy links are on the Premium screen."
+  }
+}

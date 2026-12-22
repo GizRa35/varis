@@ -1,0 +1,43 @@
+# TestFlight durumunu gösterir (yapılar, gruplar, test kullanıcıları).
+# İstenirse bir e-postayı dahili test grubuna ekler.
+name: TestFlight durumu
+
+on:
+  push:
+    branches: ['tf-durum']
+  workflow_dispatch:
+    inputs:
+      add_email:
+        description: "Dahili test grubuna eklenecek e-posta (boş bırakılırsa sadece kontrol eder)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc_api_key.p8
+      EXPO_ASC_ISSUER_ID: cef69149-8327-4604-8037-66977262137d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apple anahtarını dosyaya yaz
+        env:
+          ASC_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+        run: printf '%s\n' "$ASC_KEY" > "$EXPO_ASC_API_KEY_PATH"
+      - name: Apple anahtarının kimliğini bul
+        run: node scripts/asc-find-key.mjs
+      - name: TestFlight durumunu göster
+        env:
+          ADD_EMAIL: ${{ github.event.inputs.add_email }}
+        run: node scripts/asc-status.mjs 2>&1 | tee durum.log
+      - name: Sonucu sakla
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"; bash scripts/sonuc-gonder.sh tfdurum "${{ job.status }}"
