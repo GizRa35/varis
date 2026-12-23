@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Share, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { errText, restoreVault } from './api';
 import { normCode, showCode } from './crypto';
@@ -30,6 +30,7 @@ export function Onboarding({ saved, onDone }: { saved: string | null; onDone: ()
   };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'android' ? 'padding' : undefined}>
       <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 24, gap: 20, flexGrow: 1, maxWidth: 520, width: '100%', alignSelf: 'center' }}>
         {step !== 'giris' && <RoundBtn icon="left" label={L('Geri', 'Back')} onPress={() => setStep('giris')} />}
         {step === 'giris' && (
@@ -75,6 +76,7 @@ export function Onboarding({ saved, onDone }: { saved: string | null; onDone: ()
           </>
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
