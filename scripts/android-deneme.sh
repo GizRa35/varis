@@ -19,7 +19,7 @@ P
   echo "dokun: $1 ($xy)"; adb shell input tap $xy; sleep "${2:-2}"
 }
 adb install out/varis-deneme.apk
-adb shell settings put secure show_ime_with_hard_keyboard 0
+adb shell settings put secure show_ime_with_hard_keyboard 1
 adb shell settings put global hide_error_dialogs 1; adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null
 adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 14; shot acilis

@@ -90,7 +90,7 @@ function ContactPage({ c, onClose }: { c: Contact; onClose: () => void }) {
       <View style={{ gap: 26 }}>
         <View style={{ backgroundColor: C.envelope, borderRadius: 16, padding: 20, gap: 12 }}>
           <T kind="bold">{L(`${c.name} için anahtar`, `Key for ${c.name}`)}</T>
-          <T kind="bold" style={{ fontSize: 21, lineHeight: 32, letterSpacing: 1.2 }}>{showCode(c.code)}</T>
+          <T kind="bold" style={{ fontSize: 21, lineHeight: 32, letterSpacing: 1.2 }}>{showCode(c.code).slice(0, 14)}{'\n'}{showCode(c.code).slice(15)}</T>
           <T>{L('Kayıtlar yalnızca bu anahtarla açılır. Bugün ver: günü geldiğinde sen söyleyemezsin, biz de bilmiyoruz.', 'Your records open only with this key. Give it to them today: when the time comes you can’t, and we don’t know it.')}</T>
           <Btn icon="share" label={c.shared ? L('Yeniden paylaş', 'Share again') : L('Anahtarı ver', 'Give the key')} onPress={share} />
           {!c.shared && <Btn kind="light" label={L('Kâğıda yazıp verdim', 'I gave it on paper')} onPress={() => setState({ contacts: patch({ shared: true }), dirty: true })} />}

@@ -82,7 +82,7 @@ export function Page({ visible, onClose, title, children, bg = C.feltLight, righ
               <Text style={st.headTxt} numberOfLines={1} maxFontSizeMultiplier={1.2} accessibilityRole="header">{title}</Text>
               <View style={{ minWidth: 40, alignItems: 'flex-end' }}>{right}</View>
             </View>
-            <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
               {scroll ? <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, paddingBottom: 40 }}>{children}</ScrollView> : <View style={{ flex: 1 }}>{children}</View>}
               {footer}
             </KeyboardAvoidingView>
