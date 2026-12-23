@@ -19,9 +19,10 @@ P
   echo "dokun: $1 ($xy)"; adb shell input tap $xy; sleep "${2:-2}"
 }
 adb install out/varis-deneme.apk
+adb shell settings put secure show_ime_with_hard_keyboard 0
 adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 14; shot acilis
-yaz(){ KUTU=1 tapt "$1" 1; adb shell input text "$2"; sleep 1; adb shell input keyevent 111; sleep 1; }
+yaz(){ KUTU=1 tapt "$1" 1; adb shell input text "$2"; sleep 1; }
 tapt "Create my vault" 2; shot kod; tapt "I wrote the code down" 1; yaz "Your name" Emma; tapt "Open the vault" 4; shot durum
 tapt "Vault" 2; tapt "Password" 2; yaz "Title" Gmail; yaz "Password" gizli123; shot form; tapt "Save" 3; shot kasa
 tapt "People" 2; tapt "Add someone you trust" 2; yaz "Name" Daniel; yaz "Email address" daniel@example.com; tapt "Save" 4; shot anahtar; tapt "Close" 2
