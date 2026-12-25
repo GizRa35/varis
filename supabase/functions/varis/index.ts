@@ -4,16 +4,26 @@ import { Fail, handle, type Mail } from './core.ts';
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 2, prepare: false, idle_timeout: 20 });
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-varis', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 
-/** Brevo ile e-posta. Gizli değerler: BREVO_KEY, BREVO_FROM */
+/** Gönderen adres: BREVO_FROM yoksa Brevo hesabındaki doğrulanmış ilk adres */
+let sender: string | undefined = Deno.env.get('BREVO_FROM');
+async function findSender(key: string): Promise<string | undefined> {
+  const r = await fetch('https://api.brevo.com/v3/senders', { headers: { 'api-key': key } });
+  if (!r.ok) { console.error('brevo gonderen', r.status, (await r.text()).slice(0, 200)); return undefined; }
+  const d = await r.json();
+  return (d.senders ?? []).find((s: { active: boolean; email: string }) => s.active)?.email;
+}
+/** Brevo ile e-posta. Gizli değer: BREVO_KEY */
 async function send(m: Mail): Promise<boolean> {
-  const key = Deno.env.get('BREVO_KEY'), from = Deno.env.get('BREVO_FROM');
-  if (!key || !from) return false;
+  const key = Deno.env.get('BREVO_KEY')?.trim();
+  if (!key) return false;
+  const from = (sender ??= await findSender(key));
+  if (!from) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': key, 'content-type': 'application/json' },
     body: JSON.stringify({ sender: { name: 'Vâris', email: from }, to: [{ email: m.to, ...(m.toName ? { name: m.toName } : {}) }], subject: m.subject, htmlContent: m.html, textContent: m.text }),
   });
-  if (!r.ok) console.error('brevo', r.status);
+  if (!r.ok) console.error('brevo', r.status, (await r.json().catch(() => ({}))).code);
   return r.ok;
 }
 
