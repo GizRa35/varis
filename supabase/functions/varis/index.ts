@@ -34,7 +34,15 @@ Deno.serve(async (req) => {
     const text = await req.text();
     if (text.length > 3_500_000) return json({ error: 'boyut' }, 413);
     const ip = (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || '-';
-    return json(await handle(JSON.parse(text), req.headers.get('x-varis') ?? '', { sql, send, now: () => new Date(), ip }));
+    const body = JSON.parse(text);
+    const out = await handle(body, req.headers.get('x-varis') ?? '', { sql, send, now: () => new Date(), ip });
+    // Brevo anahtarı 90 gün kullanılmazsa kapanıyor: saatlik görev günde bir kez yoklar ve sonucu yazar
+    const key = Deno.env.get('BREVO_KEY')?.trim();
+    if (body.a === 'tik' && key && new Date().getUTCHours() === 6) {
+      const ok = !!(await findSender(key).catch(() => undefined));
+      await sql`insert into varis_events (k, ok) values ('saglik:brevo', ${ok})`;
+    }
+    return json(out);
   } catch (e) {
     if (e instanceof Fail) return json({ error: e.code }, e.status);
     console.error(e instanceof Error ? e.message : 'hata'); // içerik asla yazılmaz
