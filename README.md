@@ -10,4 +10,4 @@ Dijital miras kasası (Expo / React Native, Türkçe + İngilizce). Belirlenen s
 - **E-posta:** Brevo ücretsiz plan. Gizli değer: `BREVO_KEY` (gönderen adres Brevo hesabından bulunur).
 - **Premium:** `varis_aylik`, `varis_yillik`, `varis_omur`. Ücretsiz: 5 kayıt, 1 kişi, 30 gün. Reklam yok.
 - **Testler:** `test/sunucu.mjs` (aylarca süreyi ileri sarar), `test/uctan-uca.mjs` (tarayıcıda bütün akış).
-- **Gmail yolu:** `gmail/Kod.gs` ayrı bir Gmail hesabında Apps Script olarak çalışır; adresi `varis_config.gmail_url`. Olmazsa Brevo devreye girer.
+- **Gmail yolu:** `gmail/Kod.gs` geliştiricinin Gmail hesabında Apps Script olarak çalışır; adresi `varis_config.gmail_url`. Olmazsa Brevo devreye girer.
