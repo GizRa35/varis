@@ -1,0 +1,42 @@
+##### metadata
+Sürüm: 1.0 PREPARE_FOR_SUBMISSION
+Yaş alanları: {"advertising":null,"alcoholTobaccoOrDrugUseOrReferences":null,"contests":null,"datingAndRelationships":null,"gambling":null,"gamblingSimulated":null,"gunsOrOtherWeapons":null,"healthOrWellnessTopics":null,"kidsAgeBand":null,"lootBox":null,"medicalOrTreatmentInformation":null,"messagingAndChat":null,"parentalControls":null,"profanityOrCrudeHumor":null,"ageAssurance":null,"sexualContentGraphicAndNudity":null,"sexualContentOrNudity":null,"sharedLocation":null,"socialMedia":null,"socialMediaAgeRestricted":null,"horrorOrFearThemes":null,"matureOrSuggestiveThemes":null,"unrestrictedWebAccess":null,"userGeneratedContent":null,"violenceCartoonOrFantasy":null,"violenceRealisticProlongedGraphicOrSadistic":null,"violenceRealistic":null,"ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ tr · Ad, alt başlık, gizlilik adresi — Vâris: Şifre Kasası ve Miras · Dijital Vasiyet, Gizli Notlar
+✅ en-US · Ad, alt başlık, gizlilik adresi — Vâris: Digital Legacy Vault · Dead Man's Switch & Passwords
+✅ Kategoriler — PRODUCTIVITY / UTILITIES
+✅ tr · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 2182 karakter, anahtar kelime 99/100
+✅ en-US · Açıklama, tanıtım metni, anahtar kelimeler, adresler — açıklama 2246 karakter, anahtar kelime 97/100
+✅ Telif hakkı — 2026 Gizem Kiraz Kaya
+✅ Yaş derecelendirmesi — şiddet/yetişkin içerik yok · reklam: yok
+✅ Fiyat: Ücretsiz — 0 ₺
+✅ Satış ülkeleri — varsayılan (tüm ülkeler) — değiştirilmedi
+❌ İnceleme ekibi bilgileri — Telefon numarası eksik — store/appstore-tr.json içine review.contactPhone eklenmeli (ör. +90 5xx xxx xx xx)
+##### extras
+
+===== ÖZET =====
+✅ Mağaza görselleri (tr, iPhone 6.7"/6.9") — 5 görsel yüklendi
+✅ Mağaza görselleri (en-US, iPhone 6.7"/6.9") — 5 görsel yüklendi
+✅ Abonelik grubu (Vâris Premium) — oluşturuldu
+✅ Abonelik varis_yillik — oluşturuldu
+✅ varis_yillik: Türkçe/İngilizce ad
+✅ varis_yillik: satış ülkeleri — 175 ülke
+✅ varis_yillik: fiyatlar — ABD 19.99 $, Türkiye 399.99 TL, toplam 175 ülke
+✅ varis_yillik: inceleme görseli
+✅ Abonelik varis_aylik — oluşturuldu
+✅ varis_aylik: Türkçe/İngilizce ad
+✅ varis_aylik: satış ülkeleri — 175 ülke
+✅ varis_aylik: fiyatlar — ABD 3.99 $, Türkiye 79.99 TL, toplam 175 ülke
+✅ varis_aylik: inceleme görseli
+✅ Ömür boyu ürün (varis_omur) — hazır
+varis_aylik ONE_MONTH READY_TO_SUBMIT
+varis_yillik ONE_YEAR READY_TO_SUBMIT
+##### fixes
+Yaş alanları: {"advertising":false,"alcoholTobaccoOrDrugUseOrReferences":"NONE","contests":"NONE","datingAndRelationships":null,"gambling":false,"gamblingSimulated":"NONE","gunsOrOtherWeapons":"NONE","healthOrWellnessTopics":false,"kidsAgeBand":null,"lootBox":false,"medicalOrTreatmentInformation":"NONE","messagingAndChat":false,"parentalControls":false,"profanityOrCrudeHumor":"NONE","ageAssurance":false,"sexualContentGraphicAndNudity":"NONE","sexualContentOrNudity":"NONE","sharedLocation":null,"socialMedia":false,"socialMediaAgeRestricted":null,"horrorOrFearThemes":"NONE","matureOrSuggestiveThemes":"NONE","unrestrictedWebAccess":false,"userGeneratedContent":false,"violenceCartoonOrFantasy":"NONE","violenceRealisticProlongedGraphicOrSadistic":"NONE","violenceRealistic":"NONE","ageRatingOverride":"NONE","ageRatingOverrideV2":"NONE","koreaAgeRatingOverride":"NONE","gracRatingClassificationNumber":null,"developerAgeRatingInfoUrl":null}
+
+===== ÖZET =====
+✅ İçerik hakları: üçüncü taraf içerik yok
+✅ Yaş derecesi: boş kalan sorular — dolduruldu: datingAndRelationships, sharedLocation, socialMediaAgeRestricted
+✅ Satış ülkeleri: Çin anakarası hariç hepsi — 174 ülke açık, Çin kapalı
+✅ Premium ürününün durumu — varis_omur: READY_TO_SUBMIT
