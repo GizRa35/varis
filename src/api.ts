@@ -47,7 +47,7 @@ const backup = (s: State) => seal(getKeys()!.vault, { name: s.name, days: s.days
 
 export const requestCode = (email: string) => call('kayit', { email, lang, name: getState().name });
 export async function confirmCode(code: string) {
-  absorb(await call<Status>('dogrula', { code }));
+  absorb(await call<Status>('dogrula', { code }), { dirty: true }); // boş kasa da yedeklensin
   await sync();
 }
 let running: Promise<void> | null = null;
