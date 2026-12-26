@@ -74,6 +74,12 @@ export async function handle(body: Record<string, any>, auth: string, d: Deps): 
       if (!same(String(body.k ?? ''), await cfg('cron'))) throw new Fail('yetki', 401);
       return await tick();
     }
+    case 'posta_al': { // Gmail betiği iletiyi tek kullanımlık numarayla alır (2 dakika geçerli)
+      if (!UUID.test(String(body.id ?? ''))) throw new Fail('baglanti', 404);
+      const [p] = await sql`delete from varis_posta where id = ${body.id} and at > ${new Date(+now - 120e3)} returning ileti`;
+      if (!p) throw new Fail('baglanti', 404);
+      return { ok: true, ileti: p.ileti };
+    }
     case 'ac': {
       await limit('ac:' + d.ip, 60, H);
       const [id, m] = String(body.t ?? '').split('.');
@@ -210,6 +216,7 @@ export async function handle(body: Record<string, any>, auth: string, d: Deps): 
     }
     await sql`delete from varis_contacts where is_test and released_at < ${new Date(+now - D)}`;
     await sql`delete from varis_accounts where (state = 'released' and released_at < ${new Date(+now - KEEP_DAYS * D)}) or (email is null and created_at < ${new Date(+now - 7 * D)})`;
+    await sql`delete from varis_posta where at < ${new Date(+now - H)}`;
     await sql`delete from varis_events where at < ${new Date(+now - 30 * D)}`;
     return { ok: true, ...out };
   }

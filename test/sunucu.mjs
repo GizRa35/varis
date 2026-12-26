@@ -30,4 +30,5 @@ await sync({ paused: true }); box = []; await go(60); assert.equal(box.filter(m 
 await call({ a: 'deneme', package: 'T' }); const tt = tok(box.at(-1), 'ac'); assert.equal((await call({ a: 'ac', t: tt }, '')).test, true); assert.equal(box.at(-1).to, 'sahip@x.com'); await go(1.2); await err(call({ a: 'ac', t: tt }, ''), 'baglanti');
 await go(35); assert.equal((await call({ a: 'geri' })).state, 'released'); await go(181); assert.equal((await sql`select count(*)::int n from varis_accounts`)[0].n, 0);
 for (let i = 0; i < 5; i++) await call({ a: 'kayit', email: 'z@z.com' }, 'c'.repeat(64)); await err(call({ a: 'kayit', email: 'z@z.com' }, 'c'.repeat(64)), 'cok_fazla');
+const pid=(await sql`insert into varis_posta (ileti,at) values (${sql.json({to:'q'})}, ${t}) returning id`)[0].id; assert.equal((await call({a:'posta_al',id:pid},'')).ileti.to,'q'); await err(call({a:'posta_al',id:pid},''),'baglanti');
 await call({ a: 'sil' }, 'c'.repeat(64)); console.log('HEPSİ TAMAM'); await sql.end();

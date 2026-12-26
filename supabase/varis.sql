@@ -42,3 +42,7 @@ alter table public.varis_contacts enable row level security;
 alter table public.varis_events enable row level security;
 alter table public.varis_config enable row level security;
 revoke all on public.varis_accounts, public.varis_contacts, public.varis_events, public.varis_config from anon, authenticated;
+-- Gmail yolu: gönderilecek ileti kısa süre burada durur, Apps Script tek kullanımlık numarayla alır ve satır silinir
+create table public.varis_posta (id uuid primary key default gen_random_uuid(), ileti jsonb not null, at timestamptz not null default now());
+alter table public.varis_posta enable row level security;
+revoke all on public.varis_posta from anon, authenticated;

@@ -12,8 +12,25 @@ async function findSender(key: string): Promise<string | undefined> {
   const d = await r.json();
   return (d.senders ?? []).find((s: { active: boolean; email: string }) => s.active)?.email;
 }
-/** Brevo ile e-posta. Gizli değer: BREVO_KEY */
+/** Önce Gmail (varis_config.gmail_url doluysa), olmazsa Brevo */
 async function send(m: Mail): Promise<boolean> {
+  const [g] = await sql`select v from varis_config where k = 'gmail_url'`;
+  if (g?.v && (await gmail(g.v, m).catch(() => false))) return true;
+  return brevo(m);
+}
+/** Betiğe yalnızca numara gider; betik iletiyi bizden alıp Gmail'den yollar. Paylaşılan parola yoktur. */
+async function gmail(url: string, m: Mail): Promise<boolean> {
+  const [p] = await sql`insert into varis_posta (ileti) values (${sql.json(m)}) returning id`;
+  const r = await fetch(url, { method: 'POST', body: JSON.stringify({ id: p.id }), signal: AbortSignal.timeout(25000) });
+  const d = await r.json().catch(() => ({}));
+  if (d.ok) return true;
+  // Betik iletiyi almış ama yanıt gelmemişse gönderilmiş olabilir; satır duruyorsa kesin gönderilmemiştir
+  const kaldi = await sql`delete from varis_posta where id = ${p.id} returning id`;
+  console.error('gmail', r.status, String(d.hata ?? '').slice(0, 120));
+  return !d.hata && !kaldi.length;
+}
+/** Brevo ile e-posta. Gizli değer: BREVO_KEY */
+async function brevo(m: Mail): Promise<boolean> {
   const key = Deno.env.get('BREVO_KEY')?.trim();
   if (!key) return false;
   const from = (sender ??= await findSender(key));
